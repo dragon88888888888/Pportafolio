@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(bun:*)",
+      "Bash(cp:*)",
+      "Bash(bunx astro:*)"
+    ]
+  }
+}

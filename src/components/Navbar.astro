@@ -1,0 +1,168 @@
+---
+import { useTranslations } from '../i18n/utils'
+import LanguageToggle from './LanguageToggle.astro'
+
+interface Props {
+  lang: 'en' | 'es'
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+
+const navLinks = [
+  { key: 'nav.about' as const, href: '#about' },
+  { key: 'nav.projects' as const, href: '#projects' },
+  { key: 'nav.skills' as const, href: '#skills' },
+  { key: 'nav.blog' as const, href: '#blog' },
+  { key: 'nav.contact' as const, href: '#contact' },
+]
+---
+
+<nav
+  id="navbar"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+>
+  <div class="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
+    <a
+      href="#hero"
+      class="font-display font-bold text-xl gradient-text tracking-wider"
+      aria-label="Jesus Martinez Garcia"
+    >
+      JMG
+    </a>
+
+    <div class="hidden md:flex items-center gap-8">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-muted hover:text-text transition-colors duration-200 text-sm font-medium smooth-scroll"
+        >
+          {t(link.key)}
+        </a>
+      ))}
+    </div>
+
+    <div class="hidden md:flex items-center gap-4">
+      <LanguageToggle lang={lang} />
+      <a href="#contact" class="btn-nav smooth-scroll">
+        {t('nav.hire')}
+      </a>
+    </div>
+
+    <button
+      id="mobile-menu-btn"
+      class="md:hidden flex flex-col gap-1.5 p-2 text-muted hover:text-text transition-colors"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+    >
+      <span class="hamburger-line block w-6 h-0.5 bg-current transition-all duration-300"></span>
+      <span class="hamburger-line block w-6 h-0.5 bg-current transition-all duration-300"></span>
+      <span class="hamburger-line block w-4 h-0.5 bg-current transition-all duration-300"></span>
+    </button>
+  </div>
+</nav>
+
+<div
+  id="mobile-drawer"
+  class="fixed inset-0 z-40 pointer-events-none"
+  aria-hidden="true"
+>
+  <div
+    id="drawer-backdrop"
+    class="absolute inset-0 bg-dark/80 opacity-0 transition-opacity duration-300"
+  ></div>
+  <div
+    id="drawer-panel"
+    class="absolute top-0 right-0 h-full w-72 bg-surface border-l border-border flex flex-col pt-20 pb-8 px-6 translate-x-full transition-transform duration-300"
+  >
+    <nav class="flex flex-col gap-2">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="mobile-nav-link text-lg font-medium text-muted hover:text-text py-3 border-b border-border/50 transition-colors smooth-scroll"
+        >
+          {t(link.key)}
+        </a>
+      ))}
+    </nav>
+    <div class="mt-6 flex flex-col gap-4">
+      <LanguageToggle lang={lang} />
+      <a href="#contact" class="btn-nav smooth-scroll" style="width:100%; justify-content:center;">
+        {t('nav.hire')}
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const navbar = document.getElementById('navbar')
+  const mobileBtn = document.getElementById('mobile-menu-btn')
+  const drawer = document.getElementById('mobile-drawer')
+  const backdrop = document.getElementById('drawer-backdrop')
+  const panel = document.getElementById('drawer-panel')
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link')
+  const smoothLinks = document.querySelectorAll('.smooth-scroll')
+
+  let isOpen = false
+
+  function openDrawer() {
+    isOpen = true
+    drawer?.classList.remove('pointer-events-none')
+    drawer?.setAttribute('aria-hidden', 'false')
+    backdrop?.classList.remove('opacity-0')
+    panel?.classList.remove('translate-x-full')
+    mobileBtn?.setAttribute('aria-expanded', 'true')
+    document.body.style.overflow = 'hidden'
+  }
+
+  function closeDrawer() {
+    isOpen = false
+    drawer?.classList.add('pointer-events-none')
+    drawer?.setAttribute('aria-hidden', 'true')
+    backdrop?.classList.add('opacity-0')
+    panel?.classList.add('translate-x-full')
+    mobileBtn?.setAttribute('aria-expanded', 'false')
+    document.body.style.overflow = ''
+  }
+
+  mobileBtn?.addEventListener('click', () => {
+    if (isOpen) closeDrawer()
+    else openDrawer()
+  })
+
+  backdrop?.addEventListener('click', closeDrawer)
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', closeDrawer)
+  })
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) closeDrawer()
+  })
+
+  smoothLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const href = (link as HTMLAnchorElement).getAttribute('href')
+      if (href?.startsWith('#')) {
+        e.preventDefault()
+        const target = document.querySelector(href)
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+      }
+    })
+  })
+
+  window.addEventListener('scroll', () => {
+    if (!navbar) return
+    if (window.scrollY > 20) {
+      navbar.style.backgroundColor = 'rgba(26, 26, 46, 0.85)'
+      navbar.style.backdropFilter = 'blur(12px)'
+      navbar.style.borderBottom = '1px solid rgba(74, 42, 74, 0.5)'
+    } else {
+      navbar.style.backgroundColor = 'transparent'
+      navbar.style.backdropFilter = 'none'
+      navbar.style.borderBottom = 'none'
+    }
+  })
+</script>

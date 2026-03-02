@@ -1,0 +1,86 @@
+---
+import type { Project } from '../data/projects'
+import StackBadge from './StackBadge.astro'
+
+interface Props {
+  projects: Project[]
+  lang: 'en' | 'es'
+}
+
+const { projects, lang } = Astro.props
+---
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+  {projects.map((project) => (
+    <button
+      class="gallery-card group text-left rounded-xl border border-border bg-surface overflow-hidden hover:border-primary/50 transition-all duration-300 glow-hover cursor-pointer"
+      data-project={JSON.stringify(project)}
+      aria-label={lang === 'es' ? project.shortDesc.es : project.shortDesc.en}
+    >
+      <div
+        class="relative aspect-video overflow-hidden bg-surface-2 flex items-center justify-center"
+        style={project.portrait ? 'padding: 1rem 3rem;' : ''}
+      >
+        <img
+          src={project.image}
+          alt={project.title}
+          class={`transition-transform duration-500 group-hover:scale-105 ${project.portrait ? 'h-full w-auto object-contain' : 'w-full h-full object-cover'}`}
+          loading="lazy"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div
+          class="absolute inset-0 items-center justify-center"
+          style="display:none; background: linear-gradient(135deg, #2A1A2E 0%, #3A2040 100%);"
+        >
+          <span
+            class="font-display font-bold text-3xl"
+            style="background: linear-gradient(135deg, #C0003C, #9B1D6E); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
+          >
+            {project.title.slice(0, 2).toUpperCase()}
+          </span>
+        </div>
+        <div
+          class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center"
+          style="background: rgba(26,26,46,0.6);"
+        >
+          <span
+            class="text-white text-sm font-medium px-4 py-2 rounded-full border border-white/20"
+            style="background: rgba(192,0,60,0.2); backdrop-filter: blur(4px);"
+          >
+            {lang === 'es' ? 'Ver detalles' : 'View details'}
+          </span>
+        </div>
+      </div>
+
+      <div class="p-5 flex flex-col gap-3">
+        <h3 class="font-display font-semibold text-text text-base">{project.title}</h3>
+        <div class="flex flex-wrap gap-1.5">
+          {project.stack.slice(0, 2).map((tech) => (
+            <StackBadge tech={tech} />
+          ))}
+          {project.stack.length > 2 && (
+            <span class="inline-flex items-center px-3 py-1.5 rounded-full font-mono text-xs border border-border/50 text-muted/60">
+              +{project.stack.length - 2}
+            </span>
+          )}
+        </div>
+      </div>
+    </button>
+  ))}
+</div>
+
+<script>
+  const cards = document.querySelectorAll('.gallery-card')
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const raw = card.getAttribute('data-project')
+      if (!raw) return
+      try {
+        const project = JSON.parse(raw)
+        document.dispatchEvent(new CustomEvent('openModal', { detail: project }))
+      } catch {
+        // ignore parse errors
+      }
+    })
+  })
+</script>

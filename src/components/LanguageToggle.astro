@@ -1,0 +1,37 @@
+---
+interface Props {
+  lang: 'en' | 'es'
+}
+
+const { lang } = Astro.props
+const targetLang = lang === 'en' ? 'es' : 'en'
+const targetHref = lang === 'en' ? '/es/' : '/'
+const targetLabel = lang === 'en' ? 'ES' : 'EN'
+const currentLabel = lang === 'en' ? 'EN' : 'ES'
+---
+
+<button
+  id="lang-toggle"
+  data-target-href={targetHref}
+  data-target-lang={targetLang}
+  aria-label={`Switch to ${targetLabel}`}
+  class="relative flex items-center gap-1 px-3 py-1.5 rounded-full border border-border text-muted hover:border-primary hover:text-text transition-all duration-200 font-mono text-sm"
+>
+  <span class="current-label">{currentLabel}</span>
+  <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+    <path d="M2 4L5 7L8 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span class="other-label text-xs opacity-60">{targetLabel}</span>
+</button>
+
+<script>
+  const btn = document.getElementById('lang-toggle')
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const href = btn.getAttribute('data-target-href') ?? '/'
+      const lang = btn.getAttribute('data-target-lang') ?? 'en'
+      localStorage.setItem('preferred-lang', lang)
+      window.location.href = href
+    })
+  }
+</script>

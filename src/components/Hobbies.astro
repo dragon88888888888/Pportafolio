@@ -1,0 +1,93 @@
+---
+import { useTranslations } from '../i18n/utils'
+
+interface Props {
+  lang: 'en' | 'es'
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+
+const hobbies = [
+  {
+    titleEn: 'Reading',
+    titleEs: 'Lectura',
+    descEn: 'Technical books, sci-fi, and anything about systems thinking.',
+    descEs: 'Libros tecnicos, ciencia ficcion y todo sobre pensamiento sistemico.',
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>`,
+  },
+  {
+    titleEn: 'Gaming',
+    titleEs: 'Gaming',
+    descEn: 'Strategy, RPGs, and competitive titles when time allows.',
+    descEs: 'Estrategia, RPGs y juegos competitivos cuando el tiempo lo permite.',
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M8 12h4M10 10v4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg>`,
+  },
+  {
+    titleEn: 'Game Dev',
+    titleEs: 'Desarrollo de Juegos',
+    descEn: 'Building small games as a creative outlet — systems, logic, and design.',
+    descEs: 'Construyendo juegos pequenos como salida creativa — sistemas, logica y diseno.',
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="12" y1="2" x2="12" y2="22"/></svg>`,
+  },
+]
+---
+
+<section id="hobbies" class="relative">
+  <div class="section">
+    <div class="mb-12">
+      <h2 class="font-display font-bold text-3xl md:text-4xl gradient-text mb-2 hobbies-animate">
+        {t('hobbies.title')}
+      </h2>
+      <div class="w-12 h-1 rounded-full gradient-bg hobbies-animate"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {hobbies.map((hobby) => (
+        <div
+          class="hobbies-animate card-pad flex flex-col gap-4 rounded-xl border border-border bg-surface hover:border-primary/50 transition-all duration-300 glow-hover"
+        >
+          <div
+            class="w-12 h-12 rounded-xl flex items-center justify-center text-primary"
+            style="background: rgba(192,0,60,0.1);"
+            set:html={hobby.icon}
+          />
+          <div>
+            <h3 class="font-display font-semibold text-text mb-1.5">
+              {lang === 'es' ? hobby.titleEs : hobby.titleEn}
+            </h3>
+            <p class="text-muted text-sm leading-relaxed">
+              {lang === 'es' ? hobby.descEs : hobby.descEn}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap'
+  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+  gsap.registerPlugin(ScrollTrigger)
+
+  document.querySelectorAll('.hobbies-animate').forEach((el, i) => {
+    gsap.fromTo(
+      el,
+      { opacity: 0, y: 24 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        delay: i * 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+        },
+      }
+    )
+  })
+</script>

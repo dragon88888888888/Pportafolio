@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Navbar from '../../components/Navbar.astro'
+import Hero from '../../components/Hero.astro'
+import About from '../../components/About.astro'
+import ProjectsSection from '../../components/ProjectsSection.astro'
+import SkillsGrid from '../../components/SkillsGrid.astro'
+import BlogSection from '../../components/BlogSection.astro'
+import Hobbies from '../../components/Hobbies.astro'
+import ContactForm from '../../components/ContactForm.astro'
+import Footer from '../../components/Footer.astro'
+
+const lang = 'es'
+---
+
+<BaseLayout
+  title="Jesus Martinez Garcia — Software Engineer & AI Developer"
+  lang={lang}
+  description="Software Engineer & AI Developer de Mexico. Construyo aplicaciones full-stack y sistemas de agentes inteligentes."
+>
+  <Navbar lang={lang} />
+  <main>
+    <Hero lang={lang} />
+    <About lang={lang} />
+    <ProjectsSection lang={lang} />
+    <SkillsGrid lang={lang} />
+    <BlogSection lang={lang} />
+    <Hobbies lang={lang} />
+    <ContactForm lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</BaseLayout>

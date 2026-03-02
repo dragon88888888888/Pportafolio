@@ -1,0 +1,47 @@
+---
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  lang: 'en' | 'es'
+  description?: string
+}
+
+const { title, lang, description = 'Software Engineer & AI Developer — Jesus Martinez Garcia' } = Astro.props
+
+const canonicalEN = new URL('/', Astro.site ?? 'https://jmg.dev').href
+const canonicalES = new URL('/es/', Astro.site ?? 'https://jmg.dev').href
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_MX' : 'en_US'} />
+
+    <link rel="alternate" hreflang="en" href={canonicalEN} />
+    <link rel="alternate" hreflang="es" href={canonicalES} />
+    <link rel="alternate" hreflang="x-default" href={canonicalEN} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+  </head>
+  <body class="font-body bg-dark text-text">
+    <slot />
+  </body>
+</html>

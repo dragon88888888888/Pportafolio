@@ -1,0 +1,200 @@
+---
+import { useTranslations } from '../i18n/utils'
+
+interface Props {
+  lang: 'en' | 'es'
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+---
+
+<section
+  id="hero"
+  class="relative min-h-screen flex items-center overflow-hidden"
+>
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div
+      class="absolute inset-0"
+      style="background-image: linear-gradient(rgba(74,42,74,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(74,42,74,0.15) 1px, transparent 1px); background-size: 60px 60px;"
+    ></div>
+    <div
+      class="absolute top-1/4 right-1/4 w-96 h-96 rounded-full pointer-events-none"
+      style="background: radial-gradient(circle, rgba(192,0,60,0.08) 0%, transparent 70%);"
+    ></div>
+    <div
+      class="absolute bottom-1/4 left-1/4 w-64 h-64 rounded-full pointer-events-none"
+      style="background: radial-gradient(circle, rgba(155,29,110,0.06) 0%, transparent 70%);"
+    ></div>
+  </div>
+
+  <div class="section w-full pt-24 pb-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+      <div class="flex flex-col gap-6">
+        <div
+          id="hero-label"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-surface w-fit opacity-0"
+        >
+          <span
+            class="w-2 h-2 rounded-full"
+            style="background: linear-gradient(135deg, #C0003C, #9B1D6E);"
+          ></span>
+          <span class="text-muted text-xs font-mono">Software Engineer & AI Developer</span>
+        </div>
+
+        <h1
+          id="hero-name"
+          class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-tight opacity-0"
+        >
+          Jesus<br />
+          <span class="gradient-text">Martinez</span><br />
+          Garcia
+        </h1>
+
+        <div
+          id="hero-role"
+          class="font-mono text-lg text-muted opacity-0"
+          aria-live="polite"
+        >
+          <span id="typewriter-text"></span><span
+            id="typewriter-cursor"
+            class="inline-block w-0.5 h-5 bg-primary align-middle ml-0.5"
+          ></span>
+        </div>
+
+        <p
+          id="hero-tagline"
+          class="text-muted text-lg leading-relaxed max-w-md opacity-0"
+        >
+          {t('hero.tagline')}
+        </p>
+
+        <div
+          id="hero-ctas"
+          class="flex flex-col sm:flex-row gap-4 opacity-0"
+        >
+          <a href="#projects" class="btn btn-primary smooth-scroll">
+            {t('hero.cta1')}
+          </a>
+          <a href="/cv/cv.pdf" download class="btn btn-outline">
+            {t('hero.cta2')}
+          </a>
+        </div>
+      </div>
+
+      <div class="flex justify-center md:justify-end">
+        <div
+          id="hero-avatar"
+          class="relative w-64 h-64 md:w-80 md:h-80 rounded-full opacity-0"
+          style="background: linear-gradient(135deg, #C0003C 0%, #9B1D6E 100%); box-shadow: 0 0 60px rgba(192,0,60,0.3);"
+        >
+          <div
+            class="absolute inset-0 rounded-full flex items-center justify-center"
+          >
+            <img
+    src="/images/profile.webp"
+    alt="Jesus Martinez"
+    class="absolute inset-0 w-full h-full rounded-full object-cover object-top"
+  />
+          </div>
+          <div
+            class="absolute -inset-2 rounded-full border border-primary/20 animate-pulse"
+          ></div>
+          <div
+            class="absolute -inset-5 rounded-full border border-primary/10"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="scroll-indicator"
+    class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0"
+  >
+    <span class="text-muted text-xs font-mono">scroll</span>
+    <div class="w-px h-12 bg-gradient-to-b from-primary to-transparent"></div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap'
+
+  const roles = ['Software Engineer', 'AI Developer', 'Full-Stack Developer']
+  let roleIndex = 0
+  let charIndex = 0
+  let isDeleting = false
+  const typewriterEl = document.getElementById('typewriter-text')
+  const cursorEl = document.getElementById('typewriter-cursor')
+
+  function typewriter() {
+    if (!typewriterEl) return
+    const currentRole = roles[roleIndex] ?? ''
+
+    if (!isDeleting) {
+      typewriterEl.textContent = currentRole.slice(0, charIndex + 1)
+      charIndex++
+      if (charIndex === currentRole.length) {
+        isDeleting = true
+        setTimeout(typewriter, 1800)
+        return
+      }
+    } else {
+      typewriterEl.textContent = currentRole.slice(0, charIndex - 1)
+      charIndex--
+      if (charIndex === 0) {
+        isDeleting = false
+        roleIndex = (roleIndex + 1) % roles.length
+      }
+    }
+
+    setTimeout(typewriter, isDeleting ? 60 : 100)
+  }
+
+  gsap.set(['#hero-avatar', '#hero-label', '#hero-name', '#hero-role', '#hero-tagline', '#hero-ctas', '#scroll-indicator'], {
+    opacity: 0,
+  })
+
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+
+  tl.to('#hero-avatar', { opacity: 1, scale: 1, duration: 0.8, from: { scale: 0.8 } })
+    .to('#hero-label', { opacity: 1, y: 0, duration: 0.5, from: { y: 20 } }, '-=0.4')
+    .to('#hero-name', { opacity: 1, y: 0, duration: 0.7, from: { y: 30 } }, '-=0.3')
+    .to('#hero-role', {
+      opacity: 1,
+      y: 0,
+      duration: 0.5,
+      from: { y: 20 },
+      onComplete: () => {
+        setTimeout(typewriter, 300)
+        gsap.to('#typewriter-cursor', {
+          opacity: 0,
+          repeat: -1,
+          yoyo: true,
+          duration: 0.5,
+        })
+      },
+    }, '-=0.3')
+    .to('#hero-tagline', { opacity: 1, y: 0, duration: 0.5, from: { y: 20 } }, '-=0.2')
+    .to('#hero-ctas', { opacity: 1, y: 0, duration: 0.5, from: { y: 20 } }, '-=0.2')
+    .to('#scroll-indicator', { opacity: 1, duration: 0.5 }, '-=0.1')
+
+  gsap.to('#scroll-indicator', {
+    y: 8,
+    repeat: -1,
+    yoyo: true,
+    duration: 1.2,
+    ease: 'sine.inOut',
+    delay: 2,
+  })
+
+  document.querySelectorAll('.smooth-scroll').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const href = (link as HTMLAnchorElement).getAttribute('href')
+      if (href?.startsWith('#')) {
+        e.preventDefault()
+        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+      }
+    })
+  })
+</script>

@@ -1,0 +1,83 @@
+---
+import { useTranslations } from '../i18n/utils'
+import { projects, featuredProjects, galleryProjects } from '../data/projects'
+import ProjectCard from './ProjectCard.astro'
+import ProjectGallery from './ProjectGallery.astro'
+import ProjectModal from './ProjectModal.astro'
+
+interface Props {
+  lang: 'en' | 'es'
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+---
+
+<section id="projects" class="relative">
+  <div class="section">
+    <div class="section-header">
+      <h2 class="font-display font-bold text-3xl md:text-4xl gradient-text mb-2 projects-animate">
+        {t('projects.title')}
+      </h2>
+      <div class="w-12 h-1 rounded-full gradient-bg projects-animate"></div>
+    </div>
+
+    <div class="mb-16">
+      <h3 class="font-display font-semibold text-lg text-muted mb-6 projects-animate flex items-center gap-3">
+        <span
+          class="w-6 h-px"
+          style="background: linear-gradient(135deg, #C0003C, #9B1D6E);"
+        ></span>
+        {t('projects.featured')}
+      </h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {featuredProjects.map((project) => (
+          <div class="projects-animate">
+            <ProjectCard project={project} lang={lang} />
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-display font-semibold text-lg text-muted mb-6 projects-animate flex items-center gap-3">
+        <span
+          class="w-6 h-px"
+          style="background: linear-gradient(135deg, #C0003C, #9B1D6E);"
+        ></span>
+        {t('projects.all')}
+      </h3>
+
+      <ProjectGallery projects={galleryProjects} lang={lang} />
+    </div>
+  </div>
+</section>
+
+<ProjectModal lang={lang} projects={projects} />
+
+<script>
+  import gsap from 'gsap'
+  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+  gsap.registerPlugin(ScrollTrigger)
+
+  document.querySelectorAll('.projects-animate').forEach((el, i) => {
+    gsap.fromTo(
+      el,
+      { opacity: 0, y: 30 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        delay: (i % 3) * 0.12,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+        },
+      }
+    )
+  })
+</script>
